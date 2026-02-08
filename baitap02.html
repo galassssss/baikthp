@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+.container{
+display:grid;
+gap:10px;
+max-width:500px;
+margin:auto;
+}
+
+li{
+display:flex;
+justify-content:space-between;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<input id="input">
+<button onclick="add()">Thêm</button>
+
+<ul id="list"></ul>
+
+</div>
+
+<script>
+
+let todos=JSON.parse(localStorage.getItem("todos"))||[];
+
+function save(){
+localStorage.setItem("todos",JSON.stringify(todos));
+}
+
+function render(){
+
+const ul=document.getElementById("list");
+ul.innerHTML="";
+
+todos.forEach((t,i)=>{
+
+const li=document.createElement("li");
+
+li.innerHTML=`
+${t}
+<button onclick="edit(${i})">Sửa</button>
+<button onclick="del(${i})">Xóa</button>
+`;
+
+ul.appendChild(li);
+
+});
+
+}
+
+function add(){
+
+const val=document.getElementById("input").value;
+todos.push(val);
+save();
+render();
+
+}
+
+function del(i){
+todos.splice(i,1);
+save();
+render();
+}
+
+function edit(i){
+const newText=prompt("Sửa:",todos[i]);
+todos[i]=newText;
+save();
+render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>

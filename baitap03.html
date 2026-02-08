@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+.fireworks{
+display:none;
+font-size:50px;
+animation:boom 1s infinite;
+}
+
+@keyframes boom{
+0%{transform:scale(1);}
+50%{transform:scale(1.5);}
+100%{transform:scale(1);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<input id="guess">
+<button onclick="check()">Đoán</button>
+
+<p id="msg"></p>
+<div id="fw" class="fireworks">🎆🎆🎆</div>
+
+<script>
+
+const target=Math.floor(Math.random()*100)+1;
+let count=0;
+
+function check(){
+
+const val=parseInt(document.getElementById("guess").value);
+count++;
+
+if(isNaN(val)){
+alert("Nhập số hợp lệ");
+return;
+}
+
+if(val>target){
+msg.innerText="Quá cao";
+}
+else if(val<target){
+msg.innerText="Quá thấp";
+}
+else{
+msg.innerText="Đúng! số lần thử: "+count;
+fw.style.display="block";
+}
+
+}
+
+</script>
+
+</body>
+</html>
